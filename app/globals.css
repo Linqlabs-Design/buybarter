@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
+/*
+  Token source. One place. Every component reads these variables, so editing
+  one here (or at runtime on :root) moves every instance. Values were measured
+  from the live buybarter.com.ng stylesheet on 2026-09-24.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* colour */
+  --bb-accent: #ff5722;
+  --bb-accent-tint: #ffeee9;
+  --bb-ink: #121212;
+  --bb-ink-soft: #929292;
+  --bb-surface: #fbfbfb;
+  --bb-card: #ffffff;
+  --bb-line: #e7e7e7;
+  --bb-danger: #ff4d4d;
+  --bb-marquee: #5c1414;
+
+  /* type scale */
+  --bb-text-xs: 0.75rem;
+  --bb-text-sm: 0.875rem;
+  --bb-text-base: 1rem;
+  --bb-text-lg: 1.25rem;
+  --bb-text-xl: 1.5rem;
+  --bb-text-display: 2.25rem;
+
+  /* space, radius, shadow */
+  --bb-space-1: 4px;
+  --bb-space-2: 8px;
+  --bb-space-3: 12px;
+  --bb-space-4: 16px;
+  --bb-space-6: 24px;
+  --bb-space-8: 32px;
+  --bb-radius: 8px;
+  --bb-radius-pill: 999px;
+  --bb-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-accent: var(--bb-accent);
+  --color-accent-tint: var(--bb-accent-tint);
+  --color-ink: var(--bb-ink);
+  --color-ink-soft: var(--bb-ink-soft);
+  --color-surface: var(--bb-surface);
+  --color-card: var(--bb-card);
+  --color-line: var(--bb-line);
+  --color-danger: var(--bb-danger);
+  --color-marquee: var(--bb-marquee);
+  --radius-bb: var(--bb-radius);
+  --shadow-bb: var(--bb-shadow);
+  --font-sans: var(--font-lato);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bb-surface);
+  color: var(--bb-ink);
+  font-family: var(--font-lato), system-ui, sans-serif;
 }
