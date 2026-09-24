@@ -1,5 +1,5 @@
 import type { Listing } from "@/data/types";
-import { formatNgn } from "@/lib/config";
+import { Ngn } from "./Ngn";
 import { TradeButton } from "./TradeButton";
 
 export function ListingCard({ listing }: { listing: Listing }) {
@@ -14,7 +14,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
       </div>
       <div className="p-4 flex flex-col gap-2 grow">
         <h3 className="text-base leading-snug line-clamp-2">{listing.title}</h3>
-        <p className="text-sm text-ink-soft">{formatNgn(listing.priceNgn)}</p>
+        <p className="text-sm text-ink-soft"><Ngn value={listing.priceNgn} /></p>
         {barter && listing.wants && <p className="text-xs text-ink-soft">Wants: {listing.wants}</p>}
         <div className="mt-auto pt-2">{barter && <TradeButton wants={listing.wants} />}</div>
       </div>
