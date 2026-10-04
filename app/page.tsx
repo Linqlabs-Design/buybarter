@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/Button";
 import { CategoryTile } from "@/components/CategoryTile";
 import { Faq } from "@/components/Faq";
@@ -41,7 +42,7 @@ export default async function Home() {
         <div className="grid sm:grid-cols-3 gap-4">
           {benefits.map((b) => <div key={b} className="bg-card rounded-bb shadow-bb p-5 font-bold">{b}</div>)}
         </div>
-        <div className="mt-6"><Button>Get Started</Button></div>
+        <div className="mt-6"><Link href="/auth/signup"><Button>Get Started</Button></Link></div>
       </Section>
       <Section title="How it Works" tone="tint">
         <ol className="grid sm:grid-cols-4 gap-4">
@@ -56,7 +57,7 @@ export default async function Home() {
       <Section title="Frequently Asked Questions"><Faq /></Section>
       <Section title="Got a question?">
         <p className="text-ink-soft mb-4">We are here 08:00am to 06:00pm.</p>
-        <Button>Contact Us</Button>
+        <Link href="/contact-us"><Button>Contact Us</Button></Link>
       </Section>
       <p className="text-center text-sm text-ink-soft px-6">Trade your goods without the need for cash.</p>
       <Footer />

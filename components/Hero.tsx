@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { Button } from "./Button";
 import type { Listing } from "@/data/types";
 import { Ngn } from "./Ngn";
@@ -9,21 +10,53 @@ import { Ngn } from "./Ngn";
 export function Hero({ slides }: { slides: Listing[] }) {
   const [i, setI] = useState(0);
   const s = slides[i];
+  if (!s) return null;
+
   return (
-    <section className="relative bg-ink text-white">
-      <div className="max-w-6xl mx-auto px-6 py-20 sm:py-28 flex flex-col items-center text-center gap-4 min-h-[420px] justify-center">
-        <p className="text-xs font-bold tracking-widest text-accent uppercase">{s.kind === "barter" ? "For barter" : "For sale"}</p>
-        <h1 className="text-4xl sm:text-5xl font-black leading-tight max-w-2xl">{s.title}</h1>
-        <p className="text-xl text-white/80"><Ngn value={s.priceNgn} /></p>
-        <Button>View Item</Button>
-        <div className="flex items-center gap-4 mt-4">
-          <button aria-label="Previous" className="text-2xl text-accent" onClick={() => setI((i + slides.length - 1) % slides.length)}>&lsaquo;</button>
-          <div className="flex gap-2">
+    <section className="relative bg-ink text-white overflow-hidden">
+      <div className="max-w-6xl mx-auto px-6 py-20 sm:py-28 flex flex-col items-center text-center gap-4 min-h-[420px] justify-center relative z-10">
+        <p className="text-xs font-bold tracking-widest text-accent uppercase">
+          {s.kind === "barter" ? "For barter" : "For sale"}
+        </p>
+        <h1 className="text-4xl sm:text-5xl font-black leading-tight max-w-2xl">
+          {s.title}
+        </h1>
+        <p className="text-2xl font-bold text-white/90">
+          <Ngn value={s.priceNgn} />
+        </p>
+        <Link href={`/item/${s.id}`}>
+          <Button className="px-6 py-2.5 text-base cursor-pointer">View Item</Button>
+        </Link>
+        <div className="flex items-center gap-4 mt-6">
+          <button
+            type="button"
+            aria-label="Previous slide"
+            className="text-2xl text-accent hover:text-accent/80 transition-colors px-2 py-1 cursor-pointer"
+            onClick={() => setI((i + slides.length - 1) % slides.length)}
+          >
+            &lsaquo;
+          </button>
+          <div className="flex gap-2.5">
             {slides.map((_, n) => (
-              <span key={n} className={`h-2 w-2 rounded-full ${n === i ? "bg-accent" : "bg-white/30"}`} />
+              <button
+                key={n}
+                type="button"
+                aria-label={`Go to slide ${n + 1}`}
+                onClick={() => setI(n)}
+                className={`h-2.5 w-2.5 rounded-full transition-all cursor-pointer ${
+                  n === i ? "bg-accent scale-110" : "bg-white/30 hover:bg-white/50"
+                }`}
+              />
             ))}
           </div>
-          <button aria-label="Next" className="text-2xl text-accent" onClick={() => setI((i + 1) % slides.length)}>&rsaquo;</button>
+          <button
+            type="button"
+            aria-label="Next slide"
+            className="text-2xl text-accent hover:text-accent/80 transition-colors px-2 py-1 cursor-pointer"
+            onClick={() => setI((i + 1) % slides.length)}
+          >
+            &rsaquo;
+          </button>
         </div>
       </div>
     </section>
