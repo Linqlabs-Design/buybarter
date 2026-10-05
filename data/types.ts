@@ -14,6 +14,7 @@ export type Listing = {
   condition?: "Brand New" | "Fairly Used" | "Refurbished";
   timeOfUsage?: string;
   city?: string;
+  image?: string;
   images?: string[];
 };
 

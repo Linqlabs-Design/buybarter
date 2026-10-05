@@ -82,8 +82,19 @@ export default async function ItemDetailPage({ params }: Props) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start pb-12 border-b border-line">
           {/* 2. Image Gallery (Main Image + Thumbnail Strip) */}
           <div className="space-y-4">
-            <div className="aspect-square bg-accent-tint border border-line rounded-bb grid place-items-center text-accent/40 text-lg font-bold shadow-bb relative overflow-hidden">
-              <span className="text-center p-6">{listing.title} Photo</span>
+            <div className="aspect-square bg-accent-tint border border-line rounded-bb grid place-items-center shadow-bb relative overflow-hidden">
+              {listing.image ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={listing.image}
+                  alt={listing.title}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <span className="text-center p-6 text-accent/40 text-lg font-bold">
+                  {listing.title} Photo
+                </span>
+              )}
             </div>
             {/* Thumbnail Strip */}
             <div className="grid grid-cols-4 gap-3">

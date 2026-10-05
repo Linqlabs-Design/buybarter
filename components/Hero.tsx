@@ -14,6 +14,18 @@ export function Hero({ slides }: { slides: Listing[] }) {
 
   return (
     <section className="relative bg-ink text-white overflow-hidden">
+      {s.image && (
+        <div className="absolute inset-0 z-0 opacity-25">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={s.image}
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover filter blur-xs scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/60" />
+        </div>
+      )}
       <div className="max-w-6xl mx-auto px-6 py-20 sm:py-28 flex flex-col items-center text-center gap-4 min-h-[420px] justify-center relative z-10">
         <p className="text-xs font-bold tracking-widest text-accent uppercase">
           {s.kind === "barter" ? "For barter" : "For sale"}

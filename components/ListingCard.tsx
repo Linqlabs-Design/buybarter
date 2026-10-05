@@ -8,9 +8,19 @@ export function ListingCard({ listing }: { listing: Listing }) {
   return (
     <article className="bg-card rounded-bb shadow-bb overflow-hidden flex flex-col group transition-shadow hover:shadow-md">
       <Link href={`/item/${listing.id}`} className="block relative aspect-square bg-accent-tint overflow-hidden">
-        <div className="w-full h-full grid place-items-center text-accent/40 text-sm font-semibold group-hover:scale-105 transition-transform duration-300">
-          photo
-        </div>
+        {listing.image ? (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            src={listing.image}
+            alt={listing.title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            loading="lazy"
+          />
+        ) : (
+          <div className="w-full h-full grid place-items-center text-accent/40 text-sm font-semibold group-hover:scale-105 transition-transform duration-300">
+            photo
+          </div>
+        )}
         <span
           className={`absolute top-2 right-2 rounded-bb text-xs font-bold px-2.5 py-0.5 shadow-sm ${
             barter
