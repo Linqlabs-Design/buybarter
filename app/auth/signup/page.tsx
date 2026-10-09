@@ -269,7 +269,7 @@ export default function SignUpPage() {
               </div>
 
               <div className="pt-2">
-                <Button type="submit" variant="solid" className="w-full py-3 text-base font-bold">
+                <Button type="submit" className="w-full py-3 text-base font-bold">
                   Create Account
                 </Button>
                 <p className="text-[11px] text-ink-soft text-center mt-2">

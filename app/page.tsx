@@ -18,11 +18,13 @@ const steps = ["Sign Up", "List or Browse", "Lock the Deal and proceed to paymen
 // Section order is frozen (frozen-ux-spec.md section 3, Home). Only the look changes.
 export default async function Home() {
   const listings = await seedSource.list();
+  // The hero carousel shows live listings (spec); these four have the brightest, clearest photos.
+  const heroSlides = ["7", "9", "5", "10"].map((id) => listings.find((l) => l.id === id)!).filter(Boolean);
   return (
     <>
-      <Marquee items={["Flash sales currently going on!!!", "Stand a chance to win N30,000 cash price.", "Flash sales currently going on!!!"]} />
+      <Marquee items={["Flash sales currently going on!!!", "Stand a chance to win N30,000 cash price."]} />
       <Header />
-      <Hero slides={listings.slice(0, 4)} />
+      <Hero slides={heroSlides} />
       <Section title="Categories">
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-6">
           {categories.map((c) => <CategoryTile key={c.slug} category={c} />)}

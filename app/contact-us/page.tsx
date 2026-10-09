@@ -222,7 +222,7 @@ export default function ContactUsPage() {
                 <div className="pt-2">
                   <Button
                     type="submit"
-                    variant="solid"
+                    variant="primary"
                     disabled={isSubmitting}
                     className="w-full py-3 text-base font-bold"
                   >

@@ -148,7 +148,7 @@ export default function LoginPage() {
               </div>
 
               <div className="pt-2">
-                <Button type="submit" variant="solid" className="w-full py-3 text-base font-bold">
+                <Button type="submit" variant="primary" className="w-full py-3 text-base font-bold">
                   Log In
                 </Button>
               </div>

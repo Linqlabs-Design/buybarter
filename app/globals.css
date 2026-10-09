@@ -1,29 +1,46 @@
 @import "tailwindcss";
 
 /*
-  Token source. One place. Every component reads these variables, so editing
-  one here (or at runtime on :root) moves every instance. Values were measured
-  from the live buybarter.com.ng stylesheet on 2026-09-24.
+  Token source. One place. Every component reads these variables, so editing one here (or at
+  runtime on :root) moves every instance. Brand orange #ff5722, accent-tint and marquee were
+  measured from the live buybarter.com.ng stylesheet on 2026-09-24. The navy ink and the warm
+  surfaces are the redesign brief's ask (orange as the ONLY accent, a near-black navy for headings,
+  a warm off-white surface). Contrast for every text pair is on /design-system.
 */
 :root {
-  /* colour */
-  --bb-accent: #ff5722;
+  /* colour: brand */
+  --bb-accent: #ff5722;        /* buttons and the trade/sale tag only */
+  --bb-accent-ink: #b93a0e;    /* the accent as text on light surfaces (5.7:1 on white) */
   --bb-accent-tint: #ffeee9;
-  --bb-ink: #121212;
-  --bb-ink-soft: #929292;
-  --bb-surface: #fbfbfb;
-  --bb-card: #ffffff;
-  --bb-line: #e7e7e7;
-  --bb-danger: #ff4d4d;
-  --bb-marquee: #5c1414;
+  --bb-on-accent: #0b1c35;     /* text on an orange fill (5.4:1); white on #ff5722 is 3.2:1 */
 
-  /* type scale */
+  /* colour: ink and surfaces */
+  --bb-ink: #0b1c35;
+  --bb-ink-soft: #5c6370;
+  --bb-surface: #faf8f5;
+  --bb-surface-tint: #f3efe9;
+  --bb-card: #ffffff;
+  --bb-line: #e7e1d8;
+  --bb-line-strong: #cfc6b8;
+  --bb-marquee: #5c1414;
+  --bb-on-dark: #ffffff;
+  --bb-on-dark-soft: #b9c0cc;
+  --bb-accent-on-dark: #ffb59c; /* the accent as text on marquee and ink surfaces */
+
+  /* colour: states */
+  --bb-danger: #ff4d4d;
+  --bb-danger-ink: #b42318;
+  --bb-success-ink: #1f7a4d;
+  --bb-success-tint: #e6f4ec;
+
+  /* type scale (fluid between 390 and 1440) */
   --bb-text-xs: 0.75rem;
   --bb-text-sm: 0.875rem;
   --bb-text-base: 1rem;
-  --bb-text-lg: 1.25rem;
-  --bb-text-xl: 1.5rem;
-  --bb-text-display: 2.25rem;
+  --bb-text-lg: 1.125rem;
+  --bb-text-xl: 1.375rem;
+  --bb-text-2xl: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+  --bb-text-display: clamp(2.6rem, 1.9rem + 2.2vw, 4rem);
 
   /* space, radius, shadow */
   --bb-space-1: 4px;
@@ -32,28 +49,140 @@
   --bb-space-4: 16px;
   --bb-space-6: 24px;
   --bb-space-8: 32px;
-  --bb-radius: 8px;
+  --bb-space-12: 48px;
+  --bb-section-y: clamp(4rem, 2.8rem + 4.5vw, 7.5rem);
+  --bb-radius-sm: 10px;
+  --bb-radius: 16px;
+  --bb-radius-lg: 28px;
   --bb-radius-pill: 999px;
-  --bb-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+  --bb-shadow: 0 1px 2px rgb(11 28 53 / 0.06), 0 4px 14px -6px rgb(11 28 53 / 0.12);
+  --bb-shadow-lg: 0 2px 4px rgb(11 28 53 / 0.06), 0 24px 48px -18px rgb(11 28 53 / 0.28);
+
+  /* motion */
+  --bb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --bb-dur-fast: 180ms;
+  --bb-dur: 420ms;
+  --bb-header-h: 72px;
 }
 
 @theme inline {
   --color-accent: var(--bb-accent);
+  --color-accent-ink: var(--bb-accent-ink);
   --color-accent-tint: var(--bb-accent-tint);
+  --color-on-accent: var(--bb-on-accent);
   --color-ink: var(--bb-ink);
   --color-ink-soft: var(--bb-ink-soft);
   --color-surface: var(--bb-surface);
+  --color-surface-tint: var(--bb-surface-tint);
   --color-card: var(--bb-card);
   --color-line: var(--bb-line);
-  --color-danger: var(--bb-danger);
+  --color-line-strong: var(--bb-line-strong);
   --color-marquee: var(--bb-marquee);
+  --color-on-dark: var(--bb-on-dark);
+  --color-on-dark-soft: var(--bb-on-dark-soft);
+  --color-accent-on-dark: var(--bb-accent-on-dark);
+  --color-danger: var(--bb-danger);
+  --color-danger-ink: var(--bb-danger-ink);
+  --color-success-ink: var(--bb-success-ink);
+  --color-success-tint: var(--bb-success-tint);
+  --radius-bb-sm: var(--bb-radius-sm);
   --radius-bb: var(--bb-radius);
+  --radius-bb-lg: var(--bb-radius-lg);
+  --radius-pill: var(--bb-radius-pill);
   --shadow-bb: var(--bb-shadow);
-  --font-sans: var(--font-lato);
+  --shadow-bb-lg: var(--bb-shadow-lg);
+  --font-sans: var(--font-lato), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-lato), system-ui, sans-serif;
+  --ease-bb: var(--bb-ease-out);
 }
 
-body {
-  background: var(--bb-surface);
-  color: var(--bb-ink);
-  font-family: var(--font-lato), system-ui, sans-serif;
+/* Resets live inside :where() so any component class beats them. */
+@layer base {
+  :where(html) {
+    background: var(--bb-surface);
+    -webkit-text-size-adjust: 100%;
+  }
+  :where(body) {
+    background: var(--bb-surface);
+    color: var(--bb-ink);
+    font-family: var(--font-lato), system-ui, sans-serif;
+    font-size: var(--bb-text-base);
+    line-height: 1.6;
+  }
+  :where(h1, h2, h3) {
+    text-wrap: balance;
+  }
+  :where(p) {
+    text-wrap: pretty;
+  }
+  :where(a, button, input, textarea, select, summary):focus-visible {
+    outline: 2px solid var(--bb-accent-ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  :where(button) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--bb-accent);
+    color: var(--bb-on-accent);
+  }
+}
+
+/* Frosted glass. -webkit- first: the CSS minifier once dropped the unprefixed line on Healthrite. */
+.frost {
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+}
+.frost-strong {
+  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  backdrop-filter: blur(28px) saturate(1.8);
+}
+
+/* Fine grain over photographic surfaces, painted once, no image request. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* The header's glass sits on ::before: a backdrop-filter on the header itself would become the
+   containing block of the fixed mobile menu. It tints warmer at the top, whiter once scrolled. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  background: color-mix(in srgb, var(--bb-surface) 70%, transparent);
+  transition: background-color var(--bb-dur) var(--bb-ease-out);
+}
+.site-header[data-scrolled]::before {
+  background: color-mix(in srgb, var(--bb-card) 84%, transparent);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Motion: content is hidden only when JS motion is live (html.js-motion is set before paint, and only
+   when the visitor has not asked for reduced motion). A 3 s failsafe in the head script removes it. */
+.js-motion [data-reveal]:not([data-revealed]) {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
 }
