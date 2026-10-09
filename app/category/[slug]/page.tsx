@@ -6,7 +6,7 @@ import { ListingCard } from "@/components/ListingCard";
 import { FilterTabs } from "@/components/FilterTabs";
 import { EmptyState } from "@/components/EmptyState";
 import { CategoryRail } from "@/components/CategoryRail";
-import { categories, categoryPath } from "@/data/categories";
+import { categories, categoryBySlug, categoryPath } from "@/data/categories";
 import { seedSource } from "@/data/seed";
 import type { ListingKind } from "@/data/types";
 
@@ -16,15 +16,12 @@ type Props = {
 };
 
 export async function generateStaticParams() {
-  return categories.map((c) => ({ slug: encodeURIComponent(c.slug) }));
+  return categories.map((c) => ({ slug: c.slug }));
 }
 
 export default async function CategoryPage({ params, searchParams }: Props) {
   const { slug } = await params;
-  const decodedSlug = decodeURIComponent(slug);
-  const category = categories.find(
-    (c) => c.slug.toLowerCase() === decodedSlug.toLowerCase()
-  );
+  const category = categoryBySlug(slug);
 
   if (!category) {
     notFound();
@@ -36,7 +33,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const kindFilter = activeTab === "all" ? undefined : activeTab;
 
   const listings = await seedSource.list({
-    category: category.slug,
+    category: category.name,
     kind: kindFilter,
   });
 

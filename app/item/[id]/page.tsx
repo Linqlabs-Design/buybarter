@@ -7,7 +7,7 @@ import { ListingCard } from "@/components/ListingCard";
 import { ListingTradeAction } from "@/components/ListingTradeAction";
 import { ListingDetailActions } from "@/components/ListingDetailActions";
 import { seedListings, seedSource } from "@/data/seed";
-import { categoryPath } from "@/data/categories";
+import { pathForCategoryName } from "@/data/categories";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -49,7 +49,7 @@ export default async function ItemDetailPage({ params }: Props) {
           <span>/</span>
           <Link href="/explore" className="hover:text-accent">Catalog</Link>
           <span>/</span>
-          <Link href={categoryPath({ slug: listing.category, name: listing.category })} className="hover:text-accent">
+          <Link href={pathForCategoryName(listing.category)} className="hover:text-accent">
             {listing.category}
           </Link>
           <span>/</span>
@@ -186,7 +186,7 @@ export default async function ItemDetailPage({ params }: Props) {
                 Similar Items in the same category
               </h2>
               <Link
-                href={categoryPath({ slug: listing.category, name: listing.category })}
+                href={pathForCategoryName(listing.category)}
                 className="text-sm font-bold text-accent hover:underline"
               >
                 View All &rarr;

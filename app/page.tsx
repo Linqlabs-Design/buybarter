@@ -8,7 +8,7 @@ import { Hero } from "@/components/Hero";
 import { ListingCard } from "@/components/ListingCard";
 import { Marquee } from "@/components/Marquee";
 import { Section } from "@/components/Section";
-import { categories } from "@/data/categories";
+import { categories, tradeTile } from "@/data/categories";
 import { seedSource } from "@/data/seed";
 
 const features = ["Cost savings", "Daily Deals", "High Visibility", "Easy Accessibility"];
@@ -27,6 +27,7 @@ export default async function Home() {
       <Hero slides={heroSlides} />
       <Section title="Categories">
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-6">
+          <CategoryTile trade={tradeTile} />
           {categories.map((c) => <CategoryTile key={c.slug} category={c} />)}
         </div>
       </Section>

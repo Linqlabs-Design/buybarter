@@ -22,7 +22,7 @@ export function CategoryRail({ activeSlug }: { activeSlug?: string }) {
             </Link>
           </li>
           {categories.map((c) => {
-            const isActive = c.slug.toLowerCase() === activeSlug?.toLowerCase();
+            const isActive = c.slug === activeSlug;
             return (
               <li key={c.slug}>
                 <Link

@@ -105,7 +105,7 @@ export default function DesignSystem() {
 
         <H>Faceted Category Rail</H>
         <div className="max-w-xs">
-          <CategoryRail activeSlug="Clothing & Accessories" />
+          <CategoryRail activeSlug="clothing-accessories" />
         </div>
 
         <H>Empty State (Frozen UX Spec Section 5)</H>
