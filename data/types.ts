@@ -15,6 +15,10 @@ export type Listing = {
   timeOfUsage?: string;
   city?: string;
   image?: string;
+  // what the photo actually shows, used as alt text
+  imageAlt?: string;
+  // CSS object-position when the subject sits off centre
+  imageFocus?: string;
   images?: string[];
 };
 

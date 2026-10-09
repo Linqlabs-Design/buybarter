@@ -88,7 +88,7 @@ export default function AboutUsPage() {
       {/* 2. Full-bleed Hero Image per Frozen UX Spec */}
       <section className="relative w-full min-h-[380px] sm:min-h-[440px] flex items-center justify-center text-white px-6 py-16 overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1556742049-0a67c5574f73?w=1600&auto=format&fit=crop&q=80"
+          src="/img/listings/about-handshake.jpg"
           alt="BuyBarter Community Marketplace"
           fill
           priority
@@ -113,7 +113,7 @@ export default function AboutUsPage() {
           </p>
           <div className="pt-2">
             <Link href="/contact-us">
-              <Button variant="solid" className="px-8 py-3 text-base shadow-lg">
+              <Button variant="primary" className="px-8 py-3 text-base shadow-lg">
                 Contact Us
               </Button>
             </Link>
@@ -142,7 +142,7 @@ export default function AboutUsPage() {
             </div>
             <h3 className="text-xl font-black text-ink mb-3">Our Vision</h3>
             <p className="text-sm sm:text-base text-ink-soft leading-relaxed">
-              To become Africa&apos;s premier decentralized barter ecosystem—fostering sustainable consumption,
+              To become Africa&apos;s premier decentralized barter ecosystem, fostering sustainable consumption,
               eradicating cash-flow bottlenecks for small businesses, and establishing a trusted Barter Coin
               infrastructure that powers millions of equitable trades every day.
             </p>
@@ -174,7 +174,7 @@ export default function AboutUsPage() {
           </div>
           <div className="mt-8 text-center">
             <Link href="/explore">
-              <Button variant="solid" className="px-8 py-3">
+              <Button variant="primary" className="px-8 py-3">
                 Trade Now
               </Button>
             </Link>
@@ -238,7 +238,7 @@ export default function AboutUsPage() {
           </div>
           <div className="mt-8 text-center">
             <Link href="/explore">
-              <Button variant="solid" className="px-8 py-3">
+              <Button variant="primary" className="px-8 py-3">
                 Explore Items
               </Button>
             </Link>
