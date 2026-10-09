@@ -16,7 +16,7 @@ import { tradeMode } from "@/lib/config";
 
 const colors = [
   ["accent", "--bb-accent"], ["accent-tint", "--bb-accent-tint"], ["ink", "--bb-ink"],
-  ["ink-soft", "--bb-ink-soft"], ["surface", "--bb-surface"], ["card", "--bb-card"],
+  ["ink-soft", "--bb-ink-soft"], ["surface", "--bb-surface"], ["surface-tint", "--bb-surface-tint"], ["card", "--bb-card"],
   ["line", "--bb-line"], ["danger", "--bb-danger"], ["marquee", "--bb-marquee"],
 ];
 const type = [
@@ -43,7 +43,7 @@ export default function DesignSystem() {
         <H>Colour</H>
         <div className="grid grid-cols-3 sm:grid-cols-5 gap-4">
           {colors.map(([name, v]) => (
-            <div key={name} className="text-xs">
+            <div key={name} className="text-xs" data-swatch={name}>
               <div className="h-16 rounded-bb border border-line" style={{ background: `var(${v})` }} />
               <p className="mt-1 font-bold">{name}</p>
               <p className="text-ink-soft">{v}</p>
