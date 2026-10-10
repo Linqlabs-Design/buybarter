@@ -134,8 +134,8 @@ export function TradeAction({
             </Field>
             <Field label="Cash top-up (optional)" id={`cash-${listingId}`}>
               <div className="relative">
-                <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-soft">
-                  <Ngn value={0} />
+                <span aria-hidden className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-[family-name:var(--font-naira)] text-ink-soft">
+                  {"\u20A6"}
                 </span>
                 <input
                   id={`cash-${listingId}`}

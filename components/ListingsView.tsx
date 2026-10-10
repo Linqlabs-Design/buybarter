@@ -50,19 +50,19 @@ export function ListingsView({
         <form action="/explore" method="GET" role="search" className="mb-10">
           <label htmlFor="explore-q" className="sr-only">Search for items</label>
           <div className="relative">
-            <Search aria-hidden className="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-ink-soft" />
+            <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 size-5 sm:left-5 -translate-y-1/2 text-ink-soft" />
             <input
               id="explore-q"
               type="search"
               name="q"
               defaultValue={search.q ?? ""}
               placeholder="Search for items here"
-              className="min-h-16 w-full rounded-pill border border-line-strong bg-card pl-14 pr-32 text-lg text-ink shadow-bb placeholder:text-ink-soft focus:border-ink focus:outline-none focus:ring-2 focus:ring-accent-ink/30"
+              className="min-h-14 w-full rounded-pill border border-line-strong bg-card pl-12 pr-26 text-base sm:min-h-16 sm:pl-14 sm:pr-32 sm:text-lg text-ink shadow-bb placeholder:text-ink-soft focus:border-ink focus:outline-none focus:ring-2 focus:ring-accent-ink/30"
             />
             {search.filter && <input type="hidden" name="filter" value={search.filter} />}
             <button
               type="submit"
-              className="absolute right-2 top-1/2 min-h-12 -translate-y-1/2 rounded-pill bg-ink px-6 text-sm font-bold text-on-dark transition-colors hover:bg-[color-mix(in_srgb,var(--bb-ink)_86%,white)]"
+              className="absolute right-1.5 top-1/2 min-h-11 -translate-y-1/2 rounded-pill bg-ink px-4 text-sm sm:right-2 sm:min-h-12 sm:px-6 font-bold text-on-dark transition-colors hover:bg-[color-mix(in_srgb,var(--bb-ink)_86%,white)]"
             >
               Search
             </button>
