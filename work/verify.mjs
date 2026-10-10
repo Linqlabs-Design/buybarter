@@ -218,6 +218,25 @@ async function run(name, ctxOpts, { reducedMotion = false, throttle = false, des
         else line(ta !== tb, `${tag} hero autoplays when idle`);
       }
 
+      // Mobile menu: the sheet starts at or below the header's real bottom edge, and nothing covers
+      // the logo or the close button (the strip above the header once pushed the header down).
+      if (mobile) {
+        await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300);
+        await page.getByRole('button', { name: /toggle menu/i }).tap();
+        await page.waitForTimeout(reducedMotion ? 300 : 700);
+        const m = await page.evaluate(() => {
+          const hb = document.querySelector('header').getBoundingClientRect().bottom;
+          const panel = document.getElementById('mobile-menu')?.getBoundingClientRect();
+          const hit = (el) => { const r = el.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!t && (el === t || el.contains(t)); };
+          const btn = document.querySelector('button[aria-controls="mobile-menu"]');
+          const logo = document.querySelector('header a[aria-label="BuyBarter home"]');
+          return { headerBottom: Math.round(hb), panelTop: panel ? Math.round(panel.top) : -1, closeClear: hit(btn), logoClear: hit(logo) };
+        });
+        line(m.panelTop >= m.headerBottom - 1 && m.closeClear && m.logoClear, `${tag} mobile menu sheet clears the header`, JSON.stringify(m));
+        await page.getByRole('button', { name: /toggle menu/i }).tap();
+        await page.waitForTimeout(400);
+      }
+
       // Category tiles: names from the spec, one SVG icon each, the Trade tile present.
       const tiles = await page.evaluate(() => {
         const h = [...document.querySelectorAll('h2')].find((e) => e.textContent.trim() === 'Categories');

@@ -18,6 +18,10 @@ const mobileNav = [...nav, { href: "/auth/signup", label: "SignUp" }, { href: "/
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  // Where the header really ends when the menu opens: below the flash-sale strip at the top of the
+  // page, at --bb-header-h once the header has stuck. A fixed 72 px covered half the header.
+  const [menuTop, setMenuTop] = useState(0);
+  const bar = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -72,6 +76,7 @@ export function Header() {
 
   return (
     <header
+      ref={bar}
       data-scrolled={scrolled || undefined}
       className="site-header sticky top-0 z-40 h-(--bb-header-h) border-b border-transparent transition-[border-color] duration-300 data-scrolled:border-line"
     >
@@ -104,7 +109,10 @@ export function Header() {
         <button
           ref={toggle}
           type="button"
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => {
+            if (!open) setMenuTop(Math.max(0, bar.current?.getBoundingClientRect().bottom ?? 0));
+            setOpen((o) => !o);
+          }}
           aria-label="Toggle menu"
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -118,7 +126,8 @@ export function Header() {
         <div
           ref={panel}
           id="mobile-menu"
-          className="sm:hidden fixed inset-x-0 top-(--bb-header-h) bottom-0 z-40 bg-surface px-5 pb-10 pt-6 flex flex-col"
+          style={{ top: menuTop }}
+          className="sm:hidden fixed inset-x-0 bottom-0 z-40 bg-surface px-5 pb-10 pt-6 flex flex-col"
         >
           <nav aria-label="Mobile" className="flex flex-col">
             {mobileNav.map((n) => (
