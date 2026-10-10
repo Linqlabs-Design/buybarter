@@ -40,7 +40,7 @@ export function Marquee({ items }: { items: string[] }) {
   return (
     <div className="relative z-50 overflow-clip bg-marquee text-on-dark">
       <p className="sr-only">{items.join(" ")}</p>
-      <div ref={track} data-marquee-track aria-hidden className="flex w-max py-2.5 text-xs font-bold tracking-wide">
+      <div ref={track} data-marquee-track aria-hidden className="flex w-max bg-marquee py-2.5 text-xs font-bold tracking-wide">
         {/* Two identical halves so a -50% shift loops without a seam; each half fills a wide screen. */}
         <div className="flex">{run(0)}{run(1)}{run(2)}</div>
         <div className="flex">{run(3)}{run(4)}{run(5)}</div>

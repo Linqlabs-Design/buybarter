@@ -2,14 +2,13 @@
 // One place that registers GSAP plugins and owns the Lenis instance. Client components import from
 // here, never from "gsap/*" directly, so registration happens exactly once.
 import { gsap } from "gsap";
-import { Flip } from "gsap/Flip";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import type Lenis from "lenis";
 
 if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, SplitText, Flip, useGSAP);
+  gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
   // iOS address-bar resizes must not re-measure pins.
   ScrollTrigger.config({ ignoreMobileResize: true });
 }
@@ -36,4 +35,14 @@ export function lockScroll(locked: boolean) {
 }
 
 export const EASE = "expo.out";
-export { gsap, Flip, ScrollTrigger, SplitText, useGSAP };
+// Flip is only needed when a sheet opens, so it loads on idle instead of in the first bundle.
+let flip: Promise<typeof import("gsap/Flip").Flip> | null = null;
+export function loadFlip() {
+  flip ??= import("gsap/Flip").then(({ Flip }) => {
+    gsap.registerPlugin(Flip);
+    return Flip;
+  });
+  return flip;
+}
+
+export { gsap, ScrollTrigger, SplitText, useGSAP };

@@ -2,7 +2,7 @@
 import { useEffect, useId, useRef, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
-import { EASE, Flip, gsap, lockScroll, prefersReducedMotion, useGSAP } from "@/lib/motion";
+import { EASE, gsap, loadFlip, lockScroll, prefersReducedMotion, useGSAP } from "@/lib/motion";
 
 /*
   The one modal surface: a bottom sheet on phones, a centred card from sm up. It springs out of
@@ -49,13 +49,19 @@ export function Sheet({
       gsap.from(scrim.current, { autoAlpha: 0, duration: 0.3 });
       const o = origin?.current;
       if (o) {
-        const id = `sheet-${titleId}`;
-        // Flip matches the opener and the panel by data-flip-id: the panel grows out of the button.
-        o.setAttribute("data-flip-id", id);
-        p.setAttribute("data-flip-id", id);
-        const state = Flip.getState(o);
-        Flip.from(state, { targets: p, duration: 0.75, ease: EASE, scale: true, absolute: false });
-        o.removeAttribute("data-flip-id");
+        // Hold the panel hidden for the frame or two Flip may still be loading.
+        gsap.set(p, { autoAlpha: 0 });
+        loadFlip().then((Flip) => {
+          if (!panel.current) return;
+          const id = `sheet-${titleId}`;
+          // Flip matches the opener and the panel by data-flip-id: the panel grows out of the button.
+          o.setAttribute("data-flip-id", id);
+          p.setAttribute("data-flip-id", id);
+          const state = Flip.getState(o);
+          gsap.set(p, { autoAlpha: 1 });
+          Flip.from(state, { targets: p, duration: 0.75, ease: EASE, scale: true, absolute: false });
+          o.removeAttribute("data-flip-id");
+        });
       } else {
         gsap.from(p, { yPercent: 12, autoAlpha: 0, duration: 0.6, ease: EASE });
       }
@@ -63,6 +69,13 @@ export function Sheet({
     },
     { dependencies: [open] },
   );
+
+  // Fetch Flip while the browser is idle, so the first open does not wait for it.
+  useEffect(() => {
+    if (!origin || prefersReducedMotion()) return;
+    const idle = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1200));
+    idle(() => void loadFlip());
+  }, [origin]);
 
   useEffect(() => {
     if (!open) return;
