@@ -8,6 +8,15 @@ const nextConfig: NextConfig = {
     qualities: [75],
     deviceSizes: [390, 640, 828, 1080, 1280, 1600, 2000],
   },
+  // Demo prototype: never indexed until a contract (hosting/cloudflare branch).
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
