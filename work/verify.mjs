@@ -165,8 +165,12 @@ async function run(name, ctxOpts, { reducedMotion = false, throttle = false, des
       const h = heads.nth(i);
       if (!(await h.isVisible().catch(() => false)) && !(await h.evaluate((e) => getComputedStyle(e).visibility === 'hidden' || parseFloat(getComputedStyle(e).opacity) < 0.5))) continue; // display:none (e.g. closed dialog)
       await h.scrollIntoViewIfNeeded().catch(() => {});
-      await page.waitForTimeout(reducedMotion ? 120 : 650);
-      const v = await h.evaluate(visibleFn);
+      // "Stays hidden" means still hidden once its reveal has had time to finish: poll up to 2.5 s.
+      let v = { ok: false };
+      for (let t = 0; t < (reducedMotion ? 1 : 10) && !v.ok; t++) {
+        await page.waitForTimeout(reducedMotion ? 120 : 250);
+        v = await h.evaluate(visibleFn);
+      }
       if (!v.ok) hidden.push(`"${(await h.innerText()).slice(0, 28)}" ${v.why}`);
     }
     line(hidden.length === 0, `${tag} every h1/h2 visible after scroll (${n})`, hidden.join('; '));
@@ -232,10 +236,15 @@ async function run(name, ctxOpts, { reducedMotion = false, throttle = false, des
       // FAQ accordion opens and closes; the one answer the spec quotes is word for word.
       const q = page.locator('summary, button').filter({ hasText: /^\s*What is Buybarter\?/ }).first();
       await q.scrollIntoViewIfNeeded();
+      // Open means the answer is actually rendered with height, not just an aria flag.
       const state = () => q.evaluate((e) => {
         const d = e.closest('details');
         if (d) return d.open;
-        return e.closest('button')?.getAttribute('aria-expanded') === 'true';
+        const b = e.closest('button');
+        const region = document.getElementById(b?.getAttribute('aria-controls') || '');
+        const h = region ? region.getBoundingClientRect().height : -1;
+        const aria = b?.getAttribute('aria-expanded') === 'true';
+        return aria && h > 8 ? true : !aria && h >= 0 && h < 2 ? false : `inconsistent aria=${aria} h=${h.toFixed(0)}`;
       });
       if (mobile) await q.tap(); else await q.click();
       await page.waitForTimeout(reducedMotion ? 200 : 700);
@@ -243,8 +252,9 @@ async function run(name, ctxOpts, { reducedMotion = false, throttle = false, des
       const answerShown = await page.getByText(SPEC_FAQ_ANSWER, { exact: false }).first().isVisible().catch(() => false);
       if (mobile) await q.tap(); else await q.click();
       await page.waitForTimeout(reducedMotion ? 200 : 700);
-      const closed = !(await state());
-      line(opened && closed, `${tag} FAQ accordion opens and closes`, `open=${opened} closed=${closed}`);
+      const closedState = await state();
+      const closed = closedState === false;
+      line(opened === true && closed, `${tag} FAQ accordion opens and closes (rendered height)`, `open=${opened} closed=${closedState}`);
       line(answerShown, `${tag} FAQ "What is Buybarter?" answer is the live copy`);
 
       if (desktopChecks && !reducedMotion) {

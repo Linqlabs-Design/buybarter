@@ -1,204 +1,146 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Header } from "@/components/Header";
+import { ArrowRight, BadgeCheck, Clock, MapPin, Tag } from "lucide-react";
 import { Footer } from "@/components/Footer";
-import { Ngn } from "@/components/Ngn";
+import { Header } from "@/components/Header";
+import { ItemGallery } from "@/components/ItemGallery";
+import { KindTag } from "@/components/KindTag";
 import { ListingCard } from "@/components/ListingCard";
-import { ListingTradeAction } from "@/components/ListingTradeAction";
 import { ListingDetailActions } from "@/components/ListingDetailActions";
-import { seedListings, seedSource } from "@/data/seed";
+import { Ngn } from "@/components/Ngn";
+import { ShareButton } from "@/components/ShareButton";
+import { TradeAction } from "@/components/TradeAction";
 import { pathForCategoryName } from "@/data/categories";
+import { seedListings, seedSource } from "@/data/seed";
 
-type Props = {
-  params: Promise<{ id: string }>;
-};
+type Props = { params: Promise<{ id: string }> };
 
-export async function generateStaticParams() {
+export function generateStaticParams() {
   return seedListings.map((l) => ({ id: l.id }));
 }
 
+export async function generateMetadata({ params }: Props) {
+  const l = await seedSource.get((await params).id);
+  return { title: l ? `${l.title} | BuyBarter` : "BuyBarter" };
+}
+
+// Section order is frozen (frozen-ux-spec.md section 3, Item detail): seller row, gallery, title and
+// Share, price, description, the 2x2 detail grid, the three buttons, similar items.
 export default async function ItemDetailPage({ params }: Props) {
-  const { id } = await params;
-  const listing = await seedSource.get(id);
+  const listing = await seedSource.get((await params).id);
+  if (!listing) notFound();
 
-  if (!listing) {
-    notFound();
-  }
-
-  // Similar items in the same category (excluding current item)
-  const categoryItems = (await seedSource.list({ category: listing.category }))
-    .filter((l) => l.id !== listing.id)
-    .slice(0, 4);
-
-  const sellerName = listing.sellerName || "Taiwo Aloba";
-  const sellerInitials =
-    listing.sellerInitials ||
-    sellerName
-      .split(" ")
-      .map((n) => n[0])
-      .join("")
-      .toUpperCase();
+  const similar = (await seedSource.list({ category: listing.category })).filter((l) => l.id !== listing.id).slice(0, 4);
+  const seller = listing.sellerName ?? "Seller";
+  const initials = listing.sellerInitials ?? seller.split(" ").map((w) => w[0]).join("").slice(0, 2);
+  const catHref = pathForCategoryName(listing.category);
+  const details = [
+    { icon: Tag, label: "Category", value: <Link href={catHref} className="underline underline-offset-4 hover:text-accent-ink">{listing.category}</Link> },
+    { icon: BadgeCheck, label: "Condition", value: listing.condition ?? "Not stated" },
+    { icon: Clock, label: "Time of Usage", value: listing.timeOfUsage ?? "Not stated" },
+    { icon: MapPin, label: "City", value: listing.city ?? "Not stated" },
+  ];
 
   return (
     <>
       <Header />
-      <main className="max-w-5xl mx-auto px-6 py-8">
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="text-xs text-ink-soft mb-6 flex items-center gap-2">
-          <Link href="/" className="hover:text-accent">Home</Link>
-          <span>/</span>
-          <Link href="/explore" className="hover:text-accent">Catalog</Link>
-          <span>/</span>
-          <Link href={pathForCategoryName(listing.category)} className="hover:text-accent">
-            {listing.category}
-          </Link>
-          <span>/</span>
-          <span className="text-ink font-semibold truncate max-w-xs">{listing.title}</span>
+      <main className="mx-auto w-full max-w-6xl px-5 pb-(--bb-section-y) pt-8 sm:px-6 sm:pt-10">
+        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink-soft">
+          <ol className="flex flex-wrap items-center gap-2">
+            <li><Link href="/" className="font-bold hover:text-ink">Home</Link></li>
+            <li aria-hidden>/</li>
+            <li><Link href="/explore" className="font-bold hover:text-ink">Explore</Link></li>
+            <li aria-hidden>/</li>
+            <li><Link href={catHref} className="font-bold hover:text-ink">{listing.category}</Link></li>
+          </ol>
         </nav>
 
-        {/* 1. Seller Identity Row */}
-        <div className="flex items-center justify-between pb-4 border-b border-line mb-6">
+        <div className="mb-6 flex items-center justify-between gap-4 rounded-bb border border-line bg-card p-3 pr-4 shadow-bb">
           <div className="flex items-center gap-3">
-            <div className="h-11 w-11 rounded-full bg-accent text-white font-bold grid place-items-center text-sm shadow-sm">
-              {sellerInitials}
-            </div>
+            <span className="grid size-11 place-items-center rounded-full bg-ink font-display text-sm font-bold text-on-dark">{initials}</span>
             <div>
-              <p className="text-sm font-bold text-ink">{sellerName}</p>
-              <p className="text-xs text-ink-soft">Verified Marketplace Seller</p>
+              <p className="font-bold text-ink">{seller}</p>
+              <p className="text-xs text-ink-soft">Seller</p>
             </div>
           </div>
-          <span
-            className={`px-3 py-1 rounded-bb text-xs font-black uppercase tracking-wider ${
-              listing.kind === "barter"
-                ? "bg-accent text-white"
-                : "bg-surface-tint border border-line text-ink-soft"
-            }`}
-          >
-            {listing.kind === "barter" ? "For Barter" : "For Sale"}
-          </span>
+          <KindTag kind={listing.kind} />
         </div>
 
-        {/* Two-column layout: Gallery Left, Details Right */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start pb-12 border-b border-line">
-          {/* 2. Image Gallery (Main Image + Thumbnail Strip) */}
-          <div className="space-y-4">
-            <div className="aspect-square bg-accent-tint border border-line rounded-bb grid place-items-center shadow-bb relative overflow-hidden">
-              {listing.image ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={listing.image}
-                  alt={listing.title}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <span className="text-center p-6 text-accent/40 text-lg font-bold">
-                  {listing.title} Photo
-                </span>
-              )}
-            </div>
-            {/* Thumbnail Strip */}
-            <div className="grid grid-cols-4 gap-3">
-              {[1, 2, 3, 4].map((idx) => (
-                <div
-                  key={idx}
-                  className={`aspect-square bg-surface-tint border rounded-bb grid place-items-center text-xs text-ink-soft cursor-pointer hover:border-accent transition-colors ${
-                    idx === 1 ? "border-accent ring-1 ring-accent" : "border-line"
-                  }`}
-                >
-                  View {idx}
-                </div>
-              ))}
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-6">
+            <div className="lg:sticky lg:top-[calc(var(--bb-header-h)+24px)]">
+              <ItemGallery images={listing.images ?? [listing.image!]} alt={listing.imageAlt ?? listing.title} focus={listing.imageFocus} />
             </div>
           </div>
 
-          {/* Details Column */}
-          <div className="space-y-6">
-            <div>
-              {/* 3. Title + Share button */}
-              <div className="flex items-start justify-between gap-4">
-                <h1 className="text-2xl sm:text-3xl font-black text-ink leading-tight">
-                  {listing.title}
-                </h1>
-                <button
-                  type="button"
-                  title="Share item"
-                  className="shrink-0 p-2 border border-line rounded-bb text-xs font-bold hover:border-accent text-ink transition-colors cursor-pointer"
-                >
-                  Share ↗
-                </button>
-              </div>
-
-              {/* 4. Price */}
-              <p className="text-3xl font-black text-accent mt-3">
-                <Ngn value={listing.priceNgn} />
-              </p>
+          <div className="lg:col-span-6">
+            <div className="flex items-start justify-between gap-4">
+              <h1 data-reveal="lines" className="font-display text-[clamp(1.9rem,1.4rem+1.8vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.03em] text-ink">
+                {listing.title}
+              </h1>
+              <ShareButton title={listing.title} />
             </div>
+            <p className="mt-4 font-display text-4xl font-extrabold tracking-tight text-ink">
+              <Ngn value={listing.priceNgn} />
+            </p>
 
-            {/* Trade Action Affordance (supports off, visual, real) */}
-            <ListingTradeAction listingId={listing.id} wants={listing.wants} />
-
-            {/* 5. Item Description */}
-            <div className="space-y-2 pt-2 border-t border-line">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-ink-soft">
-                Item Description
-              </h3>
-              <p className="text-sm text-ink leading-relaxed">
-                {listing.description ||
-                  "Detailed description of this marketplace item. Inspected by seller, available for immediate pickup or delivery arrangement."}
-              </p>
-            </div>
-
-            {/* 6. 2x2 Detail Grid per Frozen UX Spec: Category, Condition, Time of Usage, City */}
-            <div className="space-y-2 pt-2 border-t border-line">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-ink-soft mb-3">
-                Specifications
-              </h3>
-              <div className="grid grid-cols-2 gap-3 text-sm">
-                <div className="bg-card border border-line rounded-bb p-3">
-                  <span className="text-xs text-ink-soft block font-medium">Category</span>
-                  <span className="font-bold text-ink">{listing.category}</span>
-                </div>
-                <div className="bg-card border border-line rounded-bb p-3">
-                  <span className="text-xs text-ink-soft block font-medium">Condition</span>
-                  <span className="font-bold text-ink">{listing.condition || "Fairly Used"}</span>
-                </div>
-                <div className="bg-card border border-line rounded-bb p-3">
-                  <span className="text-xs text-ink-soft block font-medium">Time of Usage</span>
-                  <span className="font-bold text-ink">{listing.timeOfUsage || "6 months"}</span>
-                </div>
-                <div className="bg-card border border-line rounded-bb p-3">
-                  <span className="text-xs text-ink-soft block font-medium">City</span>
-                  <span className="font-bold text-ink">{listing.city || "Lagos (Ikeja)"}</span>
+            {listing.kind === "barter" && (
+              <div className="mt-6 rounded-bb border border-line bg-surface-tint p-5">
+                {listing.wants && (
+                  <>
+                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-ink-soft">The owner is looking for</p>
+                    <p className="mt-1 font-bold text-ink">{listing.wants}</p>
+                  </>
+                )}
+                <div className="mt-4">
+                  <TradeAction listingId={listing.id} wants={listing.wants} sellerName={seller} look="detail" />
                 </div>
               </div>
+            )}
+
+            <div className="mt-8 border-t border-line pt-6">
+              <h2 className="font-display text-lg font-bold tracking-tight text-ink">Item Description</h2>
+              <p className="mt-2 leading-relaxed text-ink-soft">{listing.description}</p>
             </div>
 
-            {/* 7. Three buttons per Frozen UX Spec: Show Account, Rate & Review, Show Contact Info */}
-            <ListingDetailActions sellerName={sellerName} city={listing.city} />
+            <dl className="mt-6 grid grid-cols-2 gap-3">
+              {details.map(({ icon: Icon, label, value }) => (
+                <div key={label} className="rounded-bb border border-line bg-card p-4">
+                  <dt className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-ink-soft">
+                    <Icon aria-hidden className="size-4" /> {label}
+                  </dt>
+                  <dd className="mt-1.5 font-bold text-ink">{value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-6">
+              <ListingDetailActions sellerName={seller} city={listing.city} />
+            </div>
           </div>
         </div>
 
-        {/* 8. Similar Items in the same category */}
-        {categoryItems.length > 0 && (
-          <section className="pt-12">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-black text-ink">
-                Similar Items in the same category
-              </h2>
-              <Link
-                href={pathForCategoryName(listing.category)}
-                className="text-sm font-bold text-accent hover:underline"
-              >
-                View All &rarr;
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {categoryItems.map((item) => (
-                <ListingCard key={item.id} listing={item} />
+        <section className="mt-(--bb-section-y)">
+          <div className="mb-8 flex items-end justify-between gap-4">
+            <h2 data-reveal="lines" className="font-display text-(length:--bb-text-2xl) font-bold leading-[1.05] tracking-[-0.03em] text-ink">
+              Similar Items in the same category
+            </h2>
+            <Link href={catHref} className="inline-flex shrink-0 items-center gap-1.5 font-bold text-ink underline-offset-4 hover:underline">
+              View All <ArrowRight aria-hidden className="size-4" />
+            </Link>
+          </div>
+          {similar.length ? (
+            <div data-reveal="stagger" className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+              {similar.map((l) => (
+                <ListingCard key={l.id} listing={l} />
               ))}
             </div>
-          </section>
-        )}
+          ) : (
+            <p className="rounded-bb border border-dashed border-line-strong bg-card p-6 text-ink-soft">
+              No other items in {listing.category} yet.
+            </p>
+          )}
+        </section>
       </main>
       <Footer />
     </>

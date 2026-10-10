@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, ComponentProps, ReactNode } from "react";
 
 export type ButtonVariant = "primary" | "dark" | "ghost" | "ghost-light";
 export type ButtonSize = "md" | "lg";
@@ -30,7 +30,7 @@ export function Button({
   className = "",
   type = "button",
   ...rest
-}: Common & ButtonHTMLAttributes<HTMLButtonElement>) {
+}: Common & ComponentProps<"button">) {
   return (
     <button type={type} data-magnetic={magnetic || undefined} className={buttonClass(variant, size, className)} {...rest} />
   );

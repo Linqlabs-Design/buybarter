@@ -1,261 +1,141 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Button } from "@/components/Button";
+import { ButtonLink } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Section } from "@/components/Section";
 
 export const metadata = {
   title: "About Us | BuyBarter",
   description:
-    "Learn about BuyBarter, Nigeria's premier barter and cash marketplace powered by the Barter Coin economy.",
+    "Buybarter is a business that operates on the principle of exchanging goods or services for other goods or services with or without the use of physical cash (Barter Coin).",
 };
 
-const tradeSteps = [
+// Section order and headings are frozen (frozen-ux-spec.md section 3, About Us). Every sentence is the
+// live page's (read 2026-10-09) with spelling corrected; nothing is added.
+const flows = [
   {
-    step: 1,
-    title: "Create Account",
-    text: "Register your verified individual, business, or marketing account with secure authentication.",
+    title: "How to trade on Buybarter?",
+    cta: { label: "Trade Now", href: "/auth/login" },
+    steps: [
+      ["Register", "Register using your details (or do it via Facebook or Google). Make sure you are entering your correct details."],
+      ["Make photos of item you want to trade", "Take quality photos of the item you want to trade, as many as possible."],
+      ["Hit Trade", "After uploading images of your item, write a proper description, select a befitting category, enter time of usage and item condition (make sure to be honest with the necessary details of the item to avoid failed transaction). Hit trade!"],
+      ["Send item and wait for feedback", "If everything is okay after inspection of your item, you will receive a message with your Buybarter wallet updated."],
+    ],
   },
   {
-    step: 2,
-    title: "Photograph Your Item",
-    text: "Take clear photos showing the current condition and authentic details of what you wish to exchange.",
+    title: "How to request for an item?",
+    cta: { label: "Request Now", href: "/auth/login" },
+    steps: [
+      ["Register", "Register using your details (or do it via Facebook or Google). Make sure you are entering your correct details."],
+      ["Uploading photo(s) of the item you are requesting for", "Take screenshots or pictures of the item you are requesting for."],
+      ["Hit Trade", "After uploading images of your item, write a proper description, select a befitting category and item condition. Hit trade!"],
+      ["Wait for feedback", "When the item is available you will be notified."],
+    ],
   },
   {
-    step: 3,
-    title: "Hit Trade & Specify Details",
-    text: "Upload your photos, select category, write description, and state usage time and exact condition.",
-  },
-  {
-    step: 4,
-    title: "Wallet Updated with Barter Coins",
-    text: "Receive notifications when verified and matched; once traded, your BuyBarter wallet is updated with Barter Coins.",
-  },
-];
-
-const requestSteps = [
-  {
-    step: 1,
-    title: "Log In",
-    text: "Sign in to your verified BuyBarter profile to access the community request desk.",
-  },
-  {
-    step: 2,
-    title: "Upload Wanted Item Visual",
-    text: "Upload a screenshot, reference photo, or spec sheet of the exact product or service you need.",
-  },
-  {
-    step: 3,
-    title: "State Preferences",
-    text: "Hit Trade and specify desired category, acceptable condition range, and what you are willing to exchange.",
-  },
-  {
-    step: 4,
-    title: "Get Matched",
-    text: "Our matching engine alerts traders who hold what you seek, notifying you as soon as an offer is available.",
-  },
-];
-
-const buySteps = [
-  {
-    step: 1,
-    title: "Discover Listings",
-    text: "Search via our catalog or filter by category to find high-grade verified items across Nigeria.",
-  },
-  {
-    step: 2,
-    title: "Select & Add to Cart",
-    text: "Review verified seller specifications, inspection details, and add items directly to your cart.",
-  },
-  {
-    step: 3,
-    title: "Pay with Barter Coins or Fill Bucket",
-    text: "Pay up with your Barter Coin balance. If you don't have sufficient balance, fill your bucket using your preferred payment method.",
-  },
-  {
-    step: 4,
-    title: "Confirm & Receive",
-    text: "Lock the deal, confirm delivery or secure pickup, and confirm receipt once your item arrives in hand.",
+    title: "How to buy from Buybarter",
+    cta: { label: "Explore Items", href: "/explore" },
+    steps: [
+      ["Search for an item", "You can find what you need using the search bar, explore or the category option."],
+      ["Add item to cart", "Add item(s) to cart and then proceed to checkout."],
+      ["Checkout", "Pay up with your Barter coin. If you don't have sufficient balance you can fill your bucket using your preferred payment method on our platform."],
+      ["Wait for delivery", "Item will be delivered in no time."],
+    ],
   },
 ];
 
 export default function AboutUsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-surface">
+    <>
       <Header />
-
-      {/* 2. Full-bleed Hero Image per Frozen UX Spec */}
-      <section className="relative w-full min-h-[380px] sm:min-h-[440px] flex items-center justify-center text-white px-6 py-16 overflow-hidden">
-        <Image
-          src="/img/listings/about-handshake.jpg"
-          alt="BuyBarter Community Marketplace"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/60" />
-
-        <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
-          <span className="inline-block text-xs font-black uppercase tracking-widest bg-accent text-white px-3 py-1 rounded-full">
-            Modern Alternative Economy
-          </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white">
-            ABOUT US
-          </h1>
-          <p className="text-base sm:text-lg text-white/90 max-w-2xl mx-auto leading-relaxed font-normal">
-            BuyBarter is Nigeria&apos;s all-in-one community marketplace where buyers and sellers exchange
-            goods, services, and cash with confidence. Built on our proprietary{" "}
-            <strong className="text-white font-bold">Barter Coin</strong> economy, members can turn unused
-            assets into productive purchasing power, maintain liquidity, and trade with verified peers across
-            the nation.
-          </p>
-          <div className="pt-2">
-            <Link href="/contact-us">
-              <Button variant="primary" className="px-8 py-3 text-base shadow-lg">
-                Contact Us
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Mission & Vision Statements */}
-      <Section title="Mission & Vision Statements" tone="plain">
-        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          <div className="bg-surface border border-line rounded-bb p-8 shadow-bb">
-            <div className="w-12 h-12 rounded-full bg-accent-tint flex items-center justify-center text-accent font-black text-xl mb-5">
-              M
+      <main>
+        <section className="px-3 pt-3 sm:px-4 sm:pt-4">
+          <div className="relative isolate flex min-h-[min(78svh,720px)] items-end overflow-clip rounded-bb-lg">
+            <Image
+              src="/img/listings/about-handshake.jpg"
+              alt="Two people shaking hands across a desk"
+              fill
+              preload
+              sizes="100vw"
+              className="-z-10 object-cover"
+              style={{ objectPosition: "50% 45%" }}
+            />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(11_28_53/0.88),rgb(11_28_53/0.35)_45%,transparent_70%)]" />
+            <div className="mx-auto w-full max-w-6xl px-5 pb-10 sm:px-6 sm:pb-14">
+              <h1 data-reveal="lines" className="font-display text-(length:--bb-text-display) font-extrabold leading-[0.98] tracking-[-0.035em] text-on-dark">
+                About Us
+              </h1>
+              <p data-reveal="up" className="mt-5 max-w-2xl text-lg leading-relaxed text-on-dark">
+                Buybarter is a business that operates on the principle of exchanging goods or services for other goods or
+                services with or without the use of physical cash (Barter Coin). This type of business model is often used
+                by small businesses, startups, and entrepreneurs who may not have access to large amounts of cash.
+              </p>
+              <div data-reveal="up" className="mt-8">
+                <ButtonLink href="/contact-us" size="lg" magnetic>
+                  Contact Us
+                </ButtonLink>
+              </div>
             </div>
-            <h3 className="text-xl font-black text-ink mb-3">Our Mission</h3>
-            <p className="text-sm sm:text-base text-ink-soft leading-relaxed">
-              To democratize commerce across Nigeria and Africa by enabling seamless, trusted direct exchanges
-              of goods and services. We empower individuals, entrepreneurs, and families to unlock the latent
-              economic value stored in their possessions without depending entirely on scarce liquid cash.
-            </p>
           </div>
+        </section>
 
-          <div className="bg-surface border border-line rounded-bb p-8 shadow-bb">
-            <div className="w-12 h-12 rounded-full bg-accent-tint flex items-center justify-center text-accent font-black text-xl mb-5">
-              V
+        <section className="mx-auto max-w-6xl px-5 py-(--bb-section-y) sm:px-6">
+          <h2 data-reveal="lines" className="max-w-xl font-display text-(length:--bb-text-2xl) font-bold leading-[1.05] tracking-[-0.03em] text-ink">
+            Mission &amp; Vision Statements
+          </h2>
+          <div data-reveal="stagger" className="mt-10 grid gap-4 md:grid-cols-2">
+            <article className="rounded-bb-lg border border-line bg-card p-7 shadow-bb sm:p-9">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-ink-soft">Mission</p>
+              <p className="mt-4 font-display text-xl font-semibold leading-snug tracking-tight text-ink sm:text-2xl">
+                At Buybarter, our mission is to create a thriving online community that facilitates the exchange of goods
+                and services through bartering, promoting economic and social growth.
+              </p>
+            </article>
+            <article className="rounded-bb-lg bg-ink p-7 text-on-dark shadow-bb sm:p-9">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-on-dark-soft">Vision</p>
+              <p className="mt-4 font-display text-xl font-semibold leading-snug tracking-tight sm:text-2xl">
+                Our vision is to revolutionize trade by reintroducing and promoting bartering in the digital era,
+                empowering individuals and businesses to trade goods, resources, skills, and surplus, also fostering a
+                sustainable and interconnected global community.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        {flows.map((f, k) => (
+          <section key={f.title} className={k % 2 ? "bg-card border-y border-line" : "bg-surface-tint"}>
+            <div className="mx-auto grid max-w-6xl gap-10 px-5 py-(--bb-section-y) sm:px-6 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <div className="lg:sticky lg:top-[calc(var(--bb-header-h)+40px)]">
+                  <p className="font-display text-sm font-bold tabular-nums text-ink-soft">0{k + 1} / 03</p>
+                  <h2 data-reveal="lines" className="mt-3 font-display text-(length:--bb-text-2xl) font-bold leading-[1.05] tracking-[-0.03em] text-ink">
+                    {f.title}
+                  </h2>
+                  <ButtonLink href={f.cta.href} variant={k === 2 ? "primary" : "dark"} className="mt-8" magnetic>
+                    {f.cta.label}
+                  </ButtonLink>
+                </div>
+              </div>
+              <ol className="relative lg:col-span-8">
+                <span aria-hidden className="absolute bottom-6 left-[1.375rem] top-6 w-px bg-line-strong" />
+                <span aria-hidden data-scrub-line className="absolute bottom-6 left-[1.375rem] top-6 w-px origin-top bg-ink" />
+                {f.steps.map(([t, d], n) => (
+                  <li key={t} data-reveal="up" className="relative flex gap-6 pb-10 last:pb-0">
+                    <span className="relative z-10 grid size-11 shrink-0 place-items-center rounded-full border border-line-strong bg-card font-display font-bold text-ink">
+                      {n + 1}
+                    </span>
+                    <div className="pt-2">
+                      <h3 className="font-display text-xl font-bold tracking-tight text-ink">{t}</h3>
+                      <p className="mt-2 max-w-xl leading-relaxed text-ink-soft">{d}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <h3 className="text-xl font-black text-ink mb-3">Our Vision</h3>
-            <p className="text-sm sm:text-base text-ink-soft leading-relaxed">
-              To become Africa&apos;s premier decentralized barter ecosystem, fostering sustainable consumption,
-              eradicating cash-flow bottlenecks for small businesses, and establishing a trusted Barter Coin
-              infrastructure that powers millions of equitable trades every day.
-            </p>
-          </div>
-        </div>
-      </Section>
-
-      {/* 4. How to trade on Buybarter? */}
-      <Section title="How to trade on Buybarter?" tone="tint">
-        <div className="max-w-5xl mx-auto">
-          <p className="text-sm sm:text-base text-ink-soft mb-8 text-center max-w-2xl mx-auto">
-            Trade items directly with verified community members and have your BuyBarter wallet credited upon completion.
-          </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {tradeSteps.map((s) => (
-              <div
-                key={s.step}
-                className="bg-card rounded-bb border border-line p-6 shadow-bb flex flex-col justify-between"
-              >
-                <div>
-                  <div className="w-10 h-10 rounded-full bg-accent text-white font-black flex items-center justify-center text-lg mb-4">
-                    {s.step}
-                  </div>
-                  <h4 className="font-bold text-ink mb-2 text-base">{s.title}</h4>
-                  <p className="text-xs sm:text-sm text-ink-soft leading-relaxed">{s.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-8 text-center">
-            <Link href="/explore">
-              <Button variant="primary" className="px-8 py-3">
-                Trade Now
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </Section>
-
-      {/* 5. How to request for an item? */}
-      <Section title="How to request for an item?" tone="plain">
-        <div className="max-w-5xl mx-auto">
-          <p className="text-sm sm:text-base text-ink-soft mb-8 text-center max-w-2xl mx-auto">
-            Can&apos;t find what you need? Post a request into our exchange stream and let members bring the item to you.
-          </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {requestSteps.map((s) => (
-              <div
-                key={s.step}
-                className="bg-surface rounded-bb border border-line p-6 shadow-bb flex flex-col justify-between"
-              >
-                <div>
-                  <div className="w-10 h-10 rounded-full bg-ink text-white font-black flex items-center justify-center text-lg mb-4">
-                    {s.step}
-                  </div>
-                  <h4 className="font-bold text-ink mb-2 text-base">{s.title}</h4>
-                  <p className="text-xs sm:text-sm text-ink-soft leading-relaxed">{s.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-8 text-center">
-            <Link href="/explore">
-              <Button variant="ghost" className="px-8 py-3">
-                Request Now
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </Section>
-
-      {/* 6. How to buy from Buybarter */}
-      <Section title="How to buy from Buybarter" tone="tint">
-        <div className="max-w-5xl mx-auto">
-          <p className="text-sm sm:text-base text-ink-soft mb-8 text-center max-w-2xl mx-auto">
-            Enjoy full flexibility with Barter Coins or fiat top-ups when acquiring high-demand items.
-          </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {buySteps.map((s) => (
-              <div
-                key={s.step}
-                className="bg-card rounded-bb border border-line p-6 shadow-bb flex flex-col justify-between"
-              >
-                <div>
-                  <div className="w-10 h-10 rounded-full bg-accent text-white font-black flex items-center justify-center text-lg mb-4">
-                    {s.step}
-                  </div>
-                  <h4 className="font-bold text-ink mb-2 text-base">{s.title}</h4>
-                  <p className="text-xs sm:text-sm text-ink-soft leading-relaxed">{s.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-8 text-center">
-            <Link href="/explore">
-              <Button variant="primary" className="px-8 py-3">
-                Explore Items
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </Section>
-
-      {/* 7. Closing tagline paragraph (identical text to Home per spec) */}
-      <div className="py-12 px-6 text-center">
-        <p className="text-sm sm:text-base text-ink-soft max-w-2xl mx-auto leading-relaxed">
-          Trade your goods without the need for cash. Connect with a vibrant community of traders and
-          experience seamless bartering.
-        </p>
-      </div>
-
-      {/* 8. Footer */}
+          </section>
+        ))}
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }

@@ -86,7 +86,7 @@ export function Header() {
               key={n.href}
               href={n.href}
               aria-current={isActive(n.href) ? "page" : undefined}
-              className="relative rounded-pill px-4 py-2 text-[0.95rem] font-bold text-ink transition-colors hover:bg-surface-tint aria-[current=page]:text-accent-ink"
+              className="relative rounded-pill px-4 py-2 text-[0.95rem] font-bold text-ink transition-colors hover:bg-surface-tint aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
             >
               {n.label}
             </Link>
@@ -128,7 +128,7 @@ export function Header() {
                   href={n.href}
                   aria-current={isActive(n.href) ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className="block py-4 font-display text-3xl font-bold tracking-tight text-ink aria-[current=page]:text-accent-ink"
+                  className="block py-4 font-display text-3xl font-bold tracking-tight text-ink aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
                 >
                   {n.label}
                 </Link>
