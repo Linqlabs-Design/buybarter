@@ -57,6 +57,9 @@
   --bb-radius-pill: 999px;
   --bb-shadow: 0 1px 2px rgb(11 28 53 / 0.06), 0 4px 14px -6px rgb(11 28 53 / 0.12);
   --bb-shadow-lg: 0 2px 4px rgb(11 28 53 / 0.06), 0 24px 48px -18px rgb(11 28 53 / 0.28);
+  --bb-shadow-up: 0 -24px 48px -24px rgb(11 28 53 / 0.18); /* a sheet sliding over the one above */
+  --bb-shadow-up-strong: 0 -24px 48px -24px rgb(11 28 53 / 0.35);
+  --bb-scrim-photo: linear-gradient(to top, rgb(11 28 53 / 0.88), rgb(11 28 53 / 0.35) 45%, transparent 70%);
 
   /* motion */
   --bb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);

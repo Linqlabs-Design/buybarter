@@ -9,7 +9,7 @@ export function LegalPlaceholder({ title, noun }: { title: string; noun: string 
   return (
     <>
       <Header />
-      <main className="grow w-full max-w-3xl mx-auto px-5 sm:px-6 py-16 sm:py-24">
+      <main id="main" className="grow w-full max-w-3xl mx-auto px-5 sm:px-6 py-16 sm:py-24">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft mb-3">Legal</p>
         <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-ink" data-reveal="lines">
           {title}

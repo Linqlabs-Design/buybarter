@@ -73,7 +73,7 @@ export default function DesignSystem() {
     <>
       <Marquee items={["Flash sales currently going on!!!", "Stand a chance to win N30,000 cash price."]} />
       <Header />
-      <main className="mx-auto w-full max-w-6xl px-5 pb-20 pt-12 sm:px-6">
+      <main id="main" className="mx-auto w-full max-w-6xl px-5 pb-20 pt-12 sm:px-6">
         <h1 className="font-display text-(length:--bb-text-display) font-extrabold leading-[0.98] tracking-[-0.035em] text-ink">
           Design system
         </h1>

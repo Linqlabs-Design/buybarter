@@ -40,7 +40,7 @@ export default async function Home() {
     <>
       <Marquee items={["Flash sales currently going on!!!", "Stand a chance to win N30,000 cash price."]} />
       <Header />
-      <main>
+      <main id="main">
         <Hero slides={heroSlides} />
 
         <Section title="Categories">
@@ -80,7 +80,7 @@ export default async function Home() {
             <div data-sheet-shade aria-hidden className="pointer-events-none absolute inset-0 bg-ink opacity-0" />
           </section>
 
-          <section data-sheet className="relative z-[2] -mt-8 rounded-t-bb-lg bg-surface-tint shadow-[0_-24px_48px_-24px_rgb(11_28_53/0.18)]">
+          <section data-sheet className="relative z-[2] -mt-8 rounded-t-bb-lg bg-surface-tint shadow-(--bb-shadow-up)">
             <div data-sheet-inner className="mx-auto max-w-6xl px-5 py-(--bb-section-y) sm:px-6">
               <SectionHead title="Benefits" action={<ButtonLink href="/auth/signup" magnetic>Get Started</ButtonLink>} />
               <ol data-reveal="stagger" className="grid gap-4 lg:grid-cols-3">
@@ -96,7 +96,7 @@ export default async function Home() {
             <div data-sheet-shade aria-hidden className="pointer-events-none absolute inset-0 rounded-t-bb-lg bg-ink opacity-0" />
           </section>
 
-          <section data-sheet className="relative z-[3] -mt-8 rounded-t-bb-lg bg-ink text-on-dark shadow-[0_-24px_48px_-24px_rgb(11_28_53/0.35)]">
+          <section data-sheet className="relative z-[3] -mt-8 rounded-t-bb-lg bg-ink text-on-dark shadow-(--bb-shadow-up-strong)">
             <div data-sheet-inner className="mx-auto max-w-6xl px-5 py-(--bb-section-y) sm:px-6">
               <SectionHead title="How it Works" dark />
               <ol data-reveal="stagger" className="grid gap-px overflow-clip rounded-bb border border-white/12 bg-white/12 sm:grid-cols-2 lg:grid-cols-4">

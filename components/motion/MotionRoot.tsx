@@ -85,9 +85,10 @@ export function MotionRoot() {
               }),
           });
         } else if (kind === "up") {
+          // opacity, not autoAlpha: a visibility:hidden element cannot take keyboard focus.
           gsap.from(el, {
             y: 28,
-            autoAlpha: 0,
+            opacity: 0,
             duration: 0.95,
             ease: EASE,
             delay: Number(el.dataset.delay || 0),
@@ -95,13 +96,13 @@ export function MotionRoot() {
           });
         } else if (kind === "stagger") {
           const kids = Array.from(el.children) as HTMLElement[];
-          gsap.set(kids, { autoAlpha: 0, y: 36 });
+          gsap.set(kids, { opacity: 0, y: 36 });
           const show = (batch: Element[]) =>
-            gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.9, ease: EASE, stagger: 0.07, overwrite: "auto" });
+            gsap.to(batch, { opacity: 1, y: 0, duration: 0.9, ease: EASE, stagger: 0.07, overwrite: "auto" });
           ScrollTrigger.batch(kids, { start: "top 98%", once: true, onEnter: show });
           // Anything already scrolled past (a restored scroll position) shows at once.
           const above = kids.filter((k) => k.getBoundingClientRect().bottom < 0);
-          if (above.length) gsap.set(above, { autoAlpha: 1, y: 0 });
+          if (above.length) gsap.set(above, { opacity: 1, y: 0 });
         }
       }
 
@@ -139,6 +140,15 @@ export function MotionRoot() {
 
       });
       scan();
+
+      // Keyboard users tab ahead of the scroll: whatever takes focus, and its group, shows at once.
+      on(document as unknown as Element, "focusin", ((e: FocusEvent) => {
+        const t = e.target as HTMLElement;
+        const group = t.closest<HTMLElement>('[data-reveal="stagger"]');
+        const targets = group ? Array.from(group.children) : [t.closest<HTMLElement>('[data-reveal="up"]')].filter(Boolean);
+        const pending = (targets as HTMLElement[]).filter((k) => parseFloat(getComputedStyle(k).opacity) < 1);
+        if (pending.length) gsap.to(pending, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", overwrite: "auto" });
+      }) as EventListener);
       let queued = 0;
       const mo = new MutationObserver(() => {
         if (queued) return;

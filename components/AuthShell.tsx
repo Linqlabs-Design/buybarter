@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 // mirrors it). On phones the form comes first and the panel follows.
 export function AuthShell({ panel, children, panelSide }: { panel: ReactNode; children: ReactNode; panelSide: "left" | "right" }) {
   return (
-    <main className="mx-auto w-full max-w-6xl px-3 py-6 sm:px-6 sm:py-12">
+    <main id="main" className="mx-auto w-full max-w-6xl px-3 py-6 sm:px-6 sm:py-12">
       <div className="grid overflow-clip rounded-bb-lg border border-line bg-card shadow-bb-lg lg:grid-cols-2">
         <div className={`px-5 py-10 sm:px-12 sm:py-14 ${panelSide === "left" ? "lg:order-2" : ""}`}>{children}</div>
         <div

@@ -37,6 +37,7 @@ export const metadata: Metadata = {
   },
 };
 
+// theme-color cannot read a CSS variable; this mirrors --bb-surface.
 export const viewport: Viewport = { themeColor: "#faf8f5" };
 
 // Hide reveal targets before first paint, only when motion will run. The 3 s failsafe shows
@@ -54,6 +55,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: motionGate }} />
       </head>
       <body className="min-h-dvh flex flex-col overflow-x-clip">
+        <a
+          href="#main"
+          className="sr-only z-[70] rounded-pill bg-ink px-5 py-3 font-bold text-on-dark focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to content
+        </a>
         {children}
         <MotionRoot />
       </body>

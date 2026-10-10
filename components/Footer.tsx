@@ -51,7 +51,9 @@ export function Footer() {
         </div>
       </div>
       <div className="mx-auto flex max-w-6xl flex-col gap-3 border-t border-white/12 px-5 py-6 text-xs text-on-dark-soft sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p>© 2026 Buybarter Inc</p>
+        <p>
+          © 2026 Buybarter Inc <span className="mx-2" aria-hidden>·</span> Listings shown are sample data for this redesign preview.
+        </p>
         <div className="flex gap-6">
           <Link href="/privacy-policy" className="hover:text-on-dark">Privacy Policy</Link>
           <Link href="/terms-of-service" className="hover:text-on-dark">Terms of Service</Link>

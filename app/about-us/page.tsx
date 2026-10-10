@@ -48,7 +48,7 @@ export default function AboutUsPage() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main">
         <section className="px-3 pt-3 sm:px-4 sm:pt-4">
           <div className="relative isolate flex min-h-[min(78svh,720px)] items-end overflow-clip rounded-bb-lg">
             <Image
@@ -60,7 +60,7 @@ export default function AboutUsPage() {
               className="-z-10 object-cover"
               style={{ objectPosition: "50% 45%" }}
             />
-            <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(11_28_53/0.88),rgb(11_28_53/0.35)_45%,transparent_70%)]" />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-(image:--bb-scrim-photo)" />
             <div className="mx-auto w-full max-w-6xl px-5 pb-10 sm:px-6 sm:pb-14">
               <h1 data-reveal="lines" className="font-display text-(length:--bb-text-display) font-extrabold leading-[0.98] tracking-[-0.035em] text-on-dark">
                 About Us

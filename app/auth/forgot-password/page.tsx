@@ -10,7 +10,7 @@ export default function ForgotPasswordPage() {
   return (
     <>
       <Header />
-      <main className="grid grow place-items-center px-5 py-16 sm:py-24">
+      <main id="main" className="grid grow place-items-center px-5 py-16 sm:py-24">
         <div className="w-full max-w-md rounded-bb-lg border border-line bg-card p-7 shadow-bb-lg sm:p-10">
           <h1 data-reveal="lines" className="font-display text-4xl font-bold tracking-[-0.03em] text-ink">
             Forgot Password

@@ -16,7 +16,7 @@ export default function ContactUsPage() {
   return (
     <>
       <Header />
-      <main className="mx-auto w-full max-w-6xl px-5 pb-(--bb-section-y) pt-12 sm:px-6 sm:pt-16">
+      <main id="main" className="mx-auto w-full max-w-6xl px-5 pb-(--bb-section-y) pt-12 sm:px-6 sm:pt-16">
         <h1 data-reveal="lines" className="font-display text-(length:--bb-text-display) font-extrabold leading-[0.98] tracking-[-0.035em] text-ink">
           Contact Us
         </h1>

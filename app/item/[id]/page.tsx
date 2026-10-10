@@ -44,7 +44,7 @@ export default async function ItemDetailPage({ params }: Props) {
   return (
     <>
       <Header />
-      <main className="mx-auto w-full max-w-6xl px-5 pb-(--bb-section-y) pt-8 sm:px-6 sm:pt-10">
+      <main id="main" className="mx-auto w-full max-w-6xl px-5 pb-(--bb-section-y) pt-8 sm:px-6 sm:pt-10">
         <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink-soft">
           <ol className="flex flex-wrap items-center gap-2">
             <li><Link href="/" className="font-bold hover:text-ink">Home</Link></li>
