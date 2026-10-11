@@ -22,7 +22,8 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   if (!category) notFound();
   const { filter } = await searchParams;
   const activeTab: ListingKind | "all" = filter === "barter" || filter === "sale" ? filter : "all";
-  const listings = await seedSource.list({ category: category.name, kind: activeTab === "all" ? undefined : activeTab });
+  const allListings = await seedSource.list({ category: category.name });
+  const listings = activeTab === "all" ? allListings : allListings.filter((l) => l.kind === activeTab);
   return (
     <>
       <Header />
@@ -30,6 +31,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         crumbs={[{ label: "Home", href: "/" }, { label: "Explore", href: "/explore" }, { label: category.name }]}
         title={`${category.name} Items`}
         listings={listings}
+        allListings={allListings}
         activeTab={activeTab}
         basePath={categoryPath(category)}
         activeSlug={category.slug}
