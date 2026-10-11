@@ -11,7 +11,8 @@ type Props = { searchParams: Promise<{ q?: string; filter?: string }> };
 export default async function ExplorePage({ searchParams }: Props) {
   const { q, filter } = await searchParams;
   const activeTab: ListingKind | "all" = filter === "barter" || filter === "sale" ? filter : "all";
-  const listings = await seedSource.list({ query: q, kind: activeTab === "all" ? undefined : activeTab });
+  const allListings = await seedSource.list({ query: q });
+  const listings = activeTab === "all" ? allListings : allListings.filter((l) => l.kind === activeTab);
   return (
     <>
       <Header />
@@ -19,6 +20,7 @@ export default async function ExplorePage({ searchParams }: Props) {
         crumbs={[{ label: "Home", href: "/" }, { label: "Explore" }]}
         title={q ? `Results for “${q}”` : "Explore"}
         listings={listings}
+        allListings={allListings}
         activeTab={activeTab}
         basePath={q ? `/explore?q=${encodeURIComponent(q)}` : "/explore"}
         search={{ q, filter }}
