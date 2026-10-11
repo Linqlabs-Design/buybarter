@@ -14,7 +14,7 @@ export function FilterTabs({ active = "all", basePath = "" }: { active?: Listing
     return `${basePath}${basePath.includes("?") ? "&" : "?"}filter=${k}`;
   };
   return (
-    <div role="tablist" aria-label="Filter listings" className="inline-flex rounded-pill border border-line bg-card p-1 shadow-bb">
+    <div role="tablist" aria-label="Filter listings" className="inline-grid w-full grid-cols-3 rounded-pill border border-line bg-card p-1 shadow-bb md:w-auto">
       {tabs.map((t) => {
         const on = t.key === active;
         return (
@@ -24,7 +24,7 @@ export function FilterTabs({ active = "all", basePath = "" }: { active?: Listing
             role="tab"
             aria-selected={on}
             scroll={false}
-            className={`rounded-pill px-4 py-2 text-sm font-bold transition-colors ${
+            className={`inline-flex items-center justify-center whitespace-nowrap rounded-pill px-4 py-2 text-center text-sm font-bold transition-colors ${
               on ? "bg-ink text-on-dark" : "text-ink-soft hover:text-ink"
             }`}
           >
