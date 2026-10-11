@@ -7,5 +7,11 @@
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "buybarter.linqlabs.design",
+      "custom_domain": true
+    }
+  ]
 }
