@@ -188,6 +188,7 @@ export function Hero({ slides }: { slides: Listing[] }) {
                     alt={k === i ? sl.imageAlt ?? sl.title : ""}
                     fill
                     preload={k === 0}
+                    fetchPriority={k === 0 ? "high" : "low"}
                     sizes="(min-width: 1024px) 680px, 100vw"
                     className="object-cover"
                     style={{ objectPosition: sl.imageFocus ?? "50% 50%" }}
