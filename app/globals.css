@@ -132,7 +132,7 @@
   }
 }
 
-/* Frosted glass. -webkit- first: the CSS minifier once dropped the unprefixed line on Healthrite. */
+/* Frosted glass. -webkit- first: the CSS minifier once dropped the unprefixed line on an earlier build. */
 .frost {
   -webkit-backdrop-filter: blur(18px) saturate(1.6);
   backdrop-filter: blur(18px) saturate(1.6);
