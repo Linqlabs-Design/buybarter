@@ -2,6 +2,19 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   devIndicators: false, // no dev badge in review captures
+  // Same addresses as before; each filter gets a page built ahead of time. A search still goes to the server.
+  async rewrites() {
+    const filter = { type: "query" as const, key: "filter", value: "(?<filter>barter|sale)" };
+    return {
+      beforeFiles: [
+        { source: "/explore", has: [{ type: "query" as const, key: "q" }], destination: "/explore/search" },
+        { source: "/explore", has: [filter], destination: "/explore/view/:filter" },
+        { source: "/category/:slug", has: [filter], destination: "/category/:slug/:filter" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   images: {
     // Every photo is self-hosted in public/img and pre-encoded as responsive WebP variants.
     loader: "custom",
