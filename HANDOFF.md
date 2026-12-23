@@ -2,7 +2,7 @@
 
 > **Repo:** `~/Desktop/Projects/buybarter` · **Remote:** `Linqlabs-Design/buybarter` · **Branch:** `main`
 > **Updated:** 10 October 2026 · **Model:** `claude-opus-5-5` (refresh v2, card `prompts/coldstart/2026-10-09-buybarter-refresh-v2.md`)
-> **State:** the redesign lifted to the Healthrite bar. Gate ALL PASS (286 checks, four passes) on `next start -p 3040`.
+> **State:** the redesign lifted to our best pitch-site bar. Gate ALL PASS (286 checks, four passes) on `next start -p 3040`.
 > No deploy is connected; hosting is KingFizzy's side (Cloudflare) and Alex says when.
 
 ## 1. Run it, gate it, look at it
